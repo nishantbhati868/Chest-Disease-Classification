@@ -1,149 +1,542 @@
-# End-to-End-Chest-Disease-Classification
-By [<b>Hema Kalyan Murapaka</b>](https://kalyanm45.github.io)
+# 🫁 Chest Disease Classification
 
-Connect with me on social media and explore my work:
+An end-to-end Deep Learning application for **chest disease classification from chest X-ray images**. The project integrates image processing, a trained TensorFlow/Keras model, a Flask web application, experiment/data management tools, and a prediction pipeline into a complete ML workflow.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hemakalyan)&nbsp;
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat-square&logo=github)](https://github.com/KalyanM45)&nbsp;
-[![Medium](https://img.shields.io/badge/Medium-Follow-03a57a?style=flat-square&logo=medium)](https://medium.com/@kalyan45)&nbsp;
-![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/mhemakalyan)
-[![Sponsor Hema Kalyan Murapaka](https://img.shields.io/badge/Sponsor-Hema_Kalyan-28a745?style=flat-square&logo=github-sponsors)](https://github.com/sponsors/KalyanMurapaka45)
+## 📌 Project Overview
 
-**Special Thanks to GitHub Sponsors**
+Chest X-rays are commonly used as an initial diagnostic imaging method for detecting abnormalities in the lungs and chest.
 
-## About The Project
+This project demonstrates how a Deep Learning model can be integrated into a real-world application where a user provides a chest X-ray image and receives a model-generated disease classification.
 
-Medical imaging has transformed healthcare by providing detailed insights into various diseases, particularly in the chest area. However, the current reliance on manual interpretation of imaging data by radiologists leads to delays, errors, and inefficiencies in diagnosing chest diseases. With a growing demand for healthcare services and a shortage of radiologists in some areas, there's an urgent need for automated systems to accurately detect and classify chest diseases from imaging data. These systems would not only improve diagnostic accuracy and efficiency but also alleviate strain on healthcare resources, enhancing patient care and outcomes.
+The project covers the complete Machine Learning lifecycle:
 
-## Library Requirements
+```text
+Dataset
+   ↓
+Data Preparation
+   ↓
+Image Preprocessing
+   ↓
+Model Training
+   ↓
+Model Evaluation
+   ↓
+Model Saving
+   ↓
+Prediction Pipeline
+   ↓
+Flask API
+   ↓
+Web Interface
+   ↓
+Disease Classification
+```
 
- - Tensorflow==2.12.0
- - Pandas
- - GDown
- - DVC
- - MLFlow==2.2.2
- - Flask
+> **Disclaimer:** This project is intended for educational and demonstration purposes only. It is not a medical diagnostic tool and should not be used to make clinical decisions.
 
-## Getting Started
+---
 
-This will help you understand how you may give instructions on setting up your project locally.
-To get a local copy up and running follow these simple example steps.
+## ✨ Features
 
-## Installation Steps
+* 🩻 Chest X-ray image classification
+* 🤖 Deep Learning model built with TensorFlow/Keras
+* 🖼️ Image preprocessing and prediction pipeline
+* 🌐 Flask-based web application
+* 🔌 REST-style prediction endpoint
+* 📦 Modular project architecture
+* 📊 Machine Learning experiment workflow
+* 🔄 DVC integration for data/model versioning
+* 📈 MLflow integration for experiment tracking
+* 🐳 Docker support
+* ⚙️ Configuration through environment variables
+* 🚀 Designed for local and cloud deployment
 
-### Option 1: Installation from GitHub
+---
 
-Follow these steps to install and set up the project directly from the GitHub repository:
+## 🛠️ Tech Stack
 
-1. **Clone the Repository**
-   - Open your terminal or command prompt.
-   - Navigate to the directory where you want to install the project.
-   - Run the following command to clone the GitHub repository:
-     ```
-     git clone https://github.com/KalyanM45/End-to-End-Chest-Disease-Classification.git
-     ```
+### Machine Learning & Deep Learning
 
-2. **Create a Virtual Environment** (Optional but recommended)
-   - It's a good practice to create a virtual environment to manage project dependencies. Run the following command:
-     ```
-     conda create -p <Environment_Name> python==<python version> -y
-     ```
+* Python
+* TensorFlow
+* Keras
+* NumPy
+* Pandas
+* Scikit-learn
+* SciPy
 
-3. **Activate the Virtual Environment** (Optional)
-   - Activate the virtual environment based on your operating system:
-       ```
-       conda activate <Environment_Name>/
-       ```
+### Backend
 
-4. **Install Dependencies**
-   - Navigate to the project directory:
-     ```
-     cd [project_directory]
-     ```
-   - Run the following command to install project dependencies:
-     ```
-     pip install -r requirements.txt
-     ```
+* Flask
+* Flask-CORS
 
-5. **Run the Project**
-   - Start the project by running the appropriate command.
-     ```
-     python app.py
-     ```
+### MLOps
 
-6. **Access the Project**
-   - Open a web browser or the appropriate client to access the project.
+* DVC
+* MLflow
 
+### DevOps & Deployment
 
-### Option 2: Installation from DockerHub
+* Docker
+* Docker Compose
+* Git
+* GitHub
 
-If you prefer to use Docker, you can install and run the project using a Docker container from DockerHub:
+### Development Tools
 
-1. **Pull the Docker Image**
-   - Open your terminal or command prompt.
-   - Run the following command to pull the Docker image from DockerHub:
-     ```
-     docker pull kalyan45/Chest-detection-app
-     ```
-     This command downloads the Docker image from the DockerHub.
+* VS Code
+* Jupyter Notebook
+* Python Virtual Environment
 
-2. **Run the Docker Container**
-   - Start the Docker container by running the following command. Adjust the port mapping as needed:
-     ```
-     docker run -p 5000:5000 kalyan45/Chest-detection-app
-     ```
-     This command launches the project within a Docker container.
+---
 
-3. **Access the Project**
-   - Open a web browser or the appropriate client to access the project.<br>
+## 📂 Project Structure
 
+```text
+End-to-End-Chest-Disease-Classification/
+│
+├── .dvc/                         # DVC configuration
+├── .github/                      # GitHub configuration/workflows
+├── .jenkins/                     # Jenkins-related configuration
+│
+├── Artifacts/                    # Generated model/data artifacts
+├── Config/                       # Project configuration
+├── docs/                         # Documentation
+├── Logs/                         # Application/training logs
+├── Notebook_Experiments/         # Jupyter notebooks and experiments
+│
+├── Respire/
+│   ├── Components/               # ML pipeline components
+│   ├── Config_Entity/            # Configuration entities
+│   ├── Constants/                # Project constants
+│   ├── Entity/                   # Data/model entities
+│   ├── Pipeline/                 # Training & prediction pipelines
+│   └── Utils/                    # Utility functions
+│
+├── templates/
+│   └── index.html                # Web interface
+│
+├── app.py                        # Flask application
+├── main.py                       # Main pipeline entry point
+├── template.py                   # Project template/configuration helper
+├── params.yaml                   # Model/training parameters
+├── dvc.yaml                      # DVC pipeline configuration
+├── dvc.lock                      # DVC pipeline lock file
+├── requirements.txt              # Python dependencies
+├── setup.py                      # Python package configuration
+├── Dockerfile                    # Docker image configuration
+├── docker-compose.yml            # Docker Compose configuration
+├── .gitignore                    # Git ignored files
+└── README.md                     # Project documentation
+```
 
-## API Key Setup
+---
 
-To use this project, you need an API key from Google Gemini Large Language Model. Follow these steps to obtain and set up your API key:
+# 🚀 Getting Started
 
-1. **Get API Key:**
-   - Visit the Provided Link [Click Here](https://aws.amazon.com/console).
-   - Follow the instructions to create an account and obtain your API key.
+## Prerequisites
 
-2. **Set Up API Key:**
-   - Create a file named `.env` in the project root.
-   - Add your API key to the `.env` file:
-     ```dotenv
-     API_KEY=your_api_key_here
-     ```
+Make sure you have the following installed:
 
-   **Note:** Keep your API key confidential. Do not share it publicly or expose it in your code.<br>
+* Python 3.10
+* Git
+* VS Code
+* pip
+* Docker *(optional)*
 
+You can verify Python with:
 
-## Contributing
+```bash
+python --version
+```
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+For this project, Python 3.10 is recommended because of TensorFlow compatibility.
 
-• **Report bugs**: If you encounter any bugs, please let us know. Open up an issue and let us know the problem.
+---
 
-• **Contribute code**: If you are a developer and want to contribute, follow the instructions below to get started!
+# ⚙️ Installation
 
-1. Fork the Project
-2. Create your Feature Branch
-3. Commit your Changes
-4. Push to the Branch
-5. Open a Pull Request
+## 1. Clone the Repository
 
-• **Suggestions**: If you don't want to code but have some awesome ideas, open up an issue explaining some updates or improvements you would like to see!
+```bash
+git clone https://github.com/nishantbhati868/Chest-Disease-Classification.git
+```
 
-#### Don't forget to give the project a star! Thanks again!
+Move into the project directory:
 
-## License
+```bash
+cd Chest-Disease-Classification
+```
 
-This project is licensed under the [Open Source Initiative (OSI)](https://opensource.org/) approved GNU General Public License v3.0 License - see the [LICENSE.txt](LICENSE.txt) file for details.<br>
+---
 
+## 2. Create a Virtual Environment
 
-## Contact Details
+### Windows
 
-Hema Kalyan Murapaka - [kalyanmurapaka274@gmail.com](kalyanmurapaka274@gmail.com)<br>
+```powershell
+python -m venv env
+```
 
+Activate it:
 
-## Acknowledgements
+```powershell
+.\env\Scripts\Activate.ps1
+```
 
-We'd like to extend our gratitude to all individuals and organizations who have played a role in the development and success of this project. Your support, whether through contributions, inspiration, or encouragement, has been invaluable. Thank you for being a part of our journey.
+You should see:
+
+```text
+(env)
+```
+
+in your terminal.
+
+### Alternative Environment
+
+You can also create the environment in a shorter directory path if Windows path-length issues occur:
+
+```powershell
+python -m venv C:\venvs\chest-ai
+```
+
+Activate it:
+
+```powershell
+C:\venvs\chest-ai\Scripts\Activate.ps1
+```
+
+---
+
+## 3. Install Dependencies
+
+Upgrade pip:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+Install project dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Install the project package:
+
+```bash
+pip install -e .
+```
+
+---
+
+# 🔐 Environment Variables
+
+The application may require configuration through a `.env` file.
+
+Create a `.env` file in the project root:
+
+```env
+API_KEY=your_api_key_here
+```
+
+### ⚠️ Security
+
+**Never commit your `.env` file or API keys to GitHub.**
+
+The `.env` file should remain in `.gitignore`.
+
+Before pushing your project, verify:
+
+```bash
+git status
+```
+
+Make sure `.env` is not included in the files being committed.
+
+---
+
+# ▶️ Run the Application
+
+Start the Flask application:
+
+```bash
+python app.py
+```
+
+The application runs on port `8080`.
+
+Open your browser and visit:
+
+```text
+http://localhost:8080
+```
+
+or:
+
+```text
+http://127.0.0.1:8080
+```
+
+---
+
+# 🔌 API Endpoint
+
+The Flask application provides a prediction endpoint:
+
+```text
+POST /predict
+```
+
+The endpoint receives an image payload, processes the image, and passes it through the prediction pipeline.
+
+Conceptually:
+
+```text
+Client
+  ↓
+POST /predict
+  ↓
+Image decoding
+  ↓
+PredictionPipeline
+  ↓
+Deep Learning Model
+  ↓
+Prediction result
+  ↓
+JSON response
+```
+
+---
+
+# 🧠 Machine Learning Pipeline
+
+The project follows a modular ML pipeline.
+
+## 1. Data Ingestion
+
+The required dataset is obtained and prepared for the machine learning workflow.
+
+## 2. Data Preparation
+
+The input data is organized into the required structure for training and validation.
+
+## 3. Image Preprocessing
+
+Chest X-ray images are processed into the format expected by the trained Deep Learning model.
+
+Typical preprocessing operations include:
+
+* Image resizing
+* Normalization
+* Tensor conversion
+* Batch preparation
+
+## 4. Model Training
+
+TensorFlow/Keras is used to train the image classification model.
+
+Training parameters are maintained through:
+
+```text
+params.yaml
+```
+
+## 5. Model Evaluation
+
+The trained model is evaluated using appropriate classification metrics.
+
+The project also maintains model evaluation information through project artifacts and experiment-tracking components.
+
+## 6. Model Saving
+
+The trained model is stored as an artifact so that it can later be loaded by the prediction pipeline.
+
+## 7. Prediction
+
+When a user submits a chest X-ray image:
+
+```text
+X-Ray Image
+     ↓
+Image Decoder
+     ↓
+Preprocessing
+     ↓
+Trained Model
+     ↓
+Prediction
+     ↓
+Classification Result
+```
+
+---
+
+# 🔄 DVC Integration
+
+This project includes **DVC (Data Version Control)** for managing data and ML pipeline dependencies.
+
+Important files include:
+
+```text
+.dvc/
+dvc.yaml
+dvc.lock
+.dvcignore
+```
+
+DVC helps maintain reproducibility by tracking data-related stages and pipeline dependencies.
+
+To inspect the DVC pipeline:
+
+```bash
+dvc dag
+```
+
+To reproduce the pipeline:
+
+```bash
+dvc repro
+```
+
+> DVC commands may require the project's configured remote/data storage.
+
+---
+
+# 📊 MLflow
+
+MLflow is included for experiment tracking and Machine Learning lifecycle management.
+
+It can be used to track:
+
+* Experiments
+* Parameters
+* Metrics
+* Model versions
+* Training runs
+
+This makes it easier to compare different model experiments and maintain reproducibility.
+
+---
+
+# 🐳 Docker
+
+The project also includes Docker configuration.
+
+Build the Docker image:
+
+```bash
+docker build -t chest-disease-classification .
+```
+
+Run the container:
+
+```bash
+docker run -p 8080:8080 chest-disease-classification
+```
+
+Then open:
+
+```text
+http://localhost:8080
+```
+
+If using Docker Compose:
+
+```bash
+docker-compose up --build
+```
+
+---
+
+# 🧪 Testing the Application
+
+After starting the Flask server:
+
+```bash
+python app.py
+```
+
+open:
+
+```text
+http://localhost:8080
+```
+
+Upload a supported chest X-ray image through the web interface and submit it for prediction.
+
+The application sends the image to the prediction pipeline and displays the model's classification result.
+
+---
+
+# 📈 Future Improvements
+
+Possible improvements include:
+
+* [ ] Improve model accuracy
+* [ ] Add additional disease classes
+* [ ] Add model confidence scores
+* [ ] Add more comprehensive model evaluation
+* [ ] Add automated testing
+* [ ] Add CI/CD pipeline
+* [ ] Deploy the application to a cloud platform
+* [ ] Improve UI/UX
+* [ ] Add user authentication
+* [ ] Add prediction history
+* [ ] Add model monitoring
+* [ ] Improve explainability using Grad-CAM or similar techniques
+
+---
+
+# 🎯 Learning Outcomes
+
+This project helped me gain practical experience with:
+
+* Deep Learning
+* Computer Vision
+* TensorFlow/Keras
+* Image Classification
+* Flask API development
+* ML pipeline design
+* DVC
+* MLflow
+* Docker
+* Git/GitHub
+* Python project structuring
+* Model deployment concepts
+
+---
+
+# 👨‍💻 Author
+
+**Nishant Singh**
+
+B.Tech Computer Science & Engineering
+
+GitHub:
+https://github.com/nishantbhati868
+
+---
+
+# ⭐ Acknowledgements
+
+This project was developed for learning and demonstrating an end-to-end Machine Learning workflow involving Deep Learning, computer vision, Flask, DVC, MLflow, and deployment technologies.
+
+---
+
+# ⚠️ Medical Disclaimer
+
+This application is **not a medical device** and is not intended to diagnose, treat, cure, or prevent any disease.
+
+Predictions generated by the model should not be considered medical advice. Always consult a qualified healthcare professional for medical evaluation and diagnosis.
+
+---
+
+## ⭐ If you find this project useful
+
+Consider giving the repository a ⭐ on GitHub.
+
+Repository:
+
+https://github.com/nishantbhati868/Chest-Disease-Classification
